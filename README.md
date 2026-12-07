@@ -1,4 +1,7 @@
 # Stat Lab NFL
+# Author
+Daylen Mathews
+Boise State University — CS 408 Full Stack Development
 
 Stat Lab NFL is a full-stack Django web application that allows users to explore NFL players, view statistics, compare rankings, and interact with their favorite players.
 
@@ -102,6 +105,3 @@ sudo systemctl is-enabled stat-lab.service
 
 http://54.187.39.5/
 
-Author
-Daylen Mathews
-Boise State University — CS 408 Full Stack Development
