@@ -55,15 +55,27 @@ python manage.py migrate
 python manage.py update_nfl --team sea
 python manage.py runserver
 
+
 # Updating NFL Data
 
-To update Seattle Seahawks player data:
-
+Import a team's roster:
 python manage.py update_nfl --team sea
 
-The project also includes a separate player statistics management command. Its available options can be viewed with:
+Import a team's statistics for a specific season:
+python manage.py update_nfl_stats --team sea --season 2026
 
-python manage.py update_nfl_stats --help
+Import statistics for all 32 NFL teams:
+python manage.py update_nfl_stats --all-teams --season 2026
+
+Import previous season statistics:
+python manage.py update_nfl_stats --all-teams --season 2025
+
+The application supports all 32 NFL teams, player searches,
+multiple seasons, statistical filters, favorites, comments,
+ratings, and community rankings.
+
+Statistics are imported from ESPN when available.
+Historical statistics are limited by current roster coverage.
 
 # Testing
 

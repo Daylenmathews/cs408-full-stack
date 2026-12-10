@@ -8,17 +8,23 @@
 <head>
 
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>{{ player.name }} - Stat Lab</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+
+
           rel="stylesheet">
 
 {% include 'core/theme.html' %}
+
 </head>
 
 <body class="bg-light">
+
+
 {% include 'core/navbar.html' %}
 
 
@@ -26,14 +32,18 @@
 
     <a href="{% url 'players' %}">Back to Players</a>
 
+
     <div class="card p-4 mt-3">
 
         <h1>{{ player.name }}</h1>
 
         <p><strong>Team:</strong> {{ player.team.name }}</p>
+
+
         <p><strong>Position:</strong> {{ player.position }}</p>
 
         <p><strong>Jersey Number:</strong>
+
 
             {{ player.jersey_number|default_if_none:"N/A" }}
 
@@ -41,6 +51,8 @@
         </p>
 
         <h3>Season Statistics</h3>
+
+
 
         <div class="table-responsive">
 
@@ -50,12 +62,14 @@
                     <tr>
 
                         <th>Season</th>
+
                         <th>Games</th>
                         <th>Passing</th>
                         <th>Rushing</th>
                         <th>Receiving</th>
                         <th>TDs</th>
                     </tr>
+
                 </thead>
 
                 <tbody>
@@ -96,6 +110,7 @@
 
             {% if average_rating %}
                 {{ average_rating|floatformat:1 }} / 5
+
             {% else %}
                 No ratings yet
             {% endif %}
@@ -112,8 +127,10 @@
             <button type="submit" class="btn btn-primary">
 
                 {% if is_favorite %}
+
                     Remove from Favorites
                 {% else %}
+
                     Add to Favorites
                 {% endif %}
 
@@ -122,6 +139,8 @@
         </form>
 
         <hr>
+
+
 
         <h4>Rate This Player</h4>
 
@@ -146,6 +165,7 @@
 
             </select>
 
+
             <button type="submit" class="btn btn-success">
 
                 Save Rating
@@ -154,9 +174,14 @@
 
         </form>
 
+
+
         <hr>
 
+
         <h4>Leave a Comment</h4>
+
+
 
         <form method="post"
 
@@ -164,15 +189,25 @@
 
             {% csrf_token %}
 
+
+
             <textarea name="text"
+
                  aria-label="Player comment"
+
                       class="form-control mb-3"
                       rows="3"
+
+
                       placeholder="What do you think about this player?"
                       required></textarea>
 
             <button type="submit" class="btn btn-primary">
+
+
                 Post Comment
+
+
 
             </button>
 
@@ -182,12 +217,19 @@
         {% else %}
 
         <p>
+
+
             <a href="{% url 'login' %}">
 
                 Log in
 
             </a>
+
+
+
             to favorite, rate, or comment on players.
+
+
         </p>
 
         {% endif %}
@@ -204,9 +246,14 @@
         <div class="border-bottom py-3">
 
             <strong>{{ comment.user.username }}</strong>
+
+
             <small class="text-muted">
 
                 {{ comment.created_at|date:"M d, Y" }}
+
+
+
             </small>
 
 
@@ -222,8 +269,14 @@
     </div>
 
 </div>
+
+
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 {% include 'core/footer.html' %}
+
+
+
 </body>
 
 
