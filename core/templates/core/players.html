@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 
 
@@ -21,10 +21,10 @@
 
 
 
-        body {
-
-            background: #f4f6f8;
-
+            body {
+                
+            background: #101114;
+            color: #f1f5f9;
         }
 
         .container {
@@ -43,23 +43,27 @@
             box-shadow: 0 2px 6px rgba(0,0,0,0.08);
         }
 
-        .filter-box {
+       .filter-box {
 
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 30px;
+    background: #202227;
 
+    color: #f1f5f9;
 
-        }
+    border: 1px solid #383b41;
+    padding: 25px;
 
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
 
     </style>
 
+{% include 'core/theme.html' %}
 </head>
 
 <body>
 {% include 'core/navbar.html' %}
+
 
 <div class="container py-5">
 
@@ -82,9 +86,9 @@
 
                 <div class="col-md-6">
 
-                    <label class="form-label">Player Name</label>
+                    <label class="form-label" for="q">Player Name</label>
 
-                    <input type="text" name="q"
+                    <input type="text" name="q" id="q"
                            class="form-control"
                            placeholder="Search player name"
                            value="{{ query }}">
@@ -94,8 +98,8 @@
 
                 <div class="col-md-6">
 
-                    <label class="form-label">Team</label>
-                    <select name="team" class="form-select">
+                    <label class="form-label" for="team">Team</label>
+                    <select name="team" id="team" class="form-select">
 
                         <option value="">All Teams</option>
                         {% for team in teams %}
@@ -116,8 +120,8 @@
 
                 <div class="col-md-6">
 
-                    <label class="form-label">Position</label>
-                    <select name="position" class="form-select">
+                    <label class="form-label" for="position">Position</label>
+                    <select name="position" id="position" class="form-select">
                         <option value="">All Positions</option>
                         {% for position in positions %}
                         <option value="{{ position }}"
@@ -137,9 +141,9 @@
 
                 <div class="col-md-6">
 
-                    <label class="form-label">Season</label>
+                    <label class="form-label" for="season">Season</label>
 
-                    <select name="season" class="form-select">
+                    <select name="season" id="season" class="form-select">
 
 
                         <option value="">All Seasons</option>
@@ -160,9 +164,9 @@
                 <div class="col-md-6">
 
 
-                    <label class="form-label">Statistic</label>
+                    <label class="form-label" for="stat_type">Statistic</label>
 
-                    <select name="stat_type" class="form-select">
+                    <select name="stat_type" id="stat_type" class="form-select">
                         <option value="">Any Statistic</option>
 
                         <option value="passing_yards"
@@ -199,9 +203,9 @@
 
                 <div class="col-md-6">
 
-                    <label class="form-label">Minimum Statistical Value</label>
+                    <label class="form-label" for="min_stat">Minimum Statistical Value</label>
 
-                    <input type="number" name="min_stat"
+                    <input type="number" name="min_stat" id="min_stat"
 
                            class="form-control"
                            min="0"
@@ -274,6 +278,11 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+{% include 'core/footer.html' %}
 </body>
 
 </html>
+
+
+
+
